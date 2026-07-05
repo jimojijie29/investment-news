@@ -34,9 +34,9 @@ class Handler(SimpleHTTPRequestHandler):
             py = sys.executable
             env = child_env()
             r1 = subprocess.run([py, "scripts/fetch.py"], cwd=HERE, env=env,
-                                capture_output=True, text=True, timeout=600)
+                                capture_output=True, text=True, encoding="utf-8", timeout=600)
             r2 = subprocess.run([py, "scripts/digest.py"], cwd=HERE, env=env,
-                                capture_output=True, text=True, timeout=1200)
+                                capture_output=True, text=True, encoding="utf-8", timeout=1200)
             ok = (r2.returncode == 0 and r1.returncode == 0)
             payload = {"ok": ok, "fetch": (r1.stdout or "")[-500:], "digest": (r2.stdout or "")[-500:]}
             if not ok:

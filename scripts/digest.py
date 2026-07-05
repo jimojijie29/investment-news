@@ -4,7 +4,7 @@
 生成「今日要点」+ 每条新闻中文标题翻译,写回 data.js。
 机制同 SDesign:spawn `claude -p`,--disallowedTools 禁全工具(只处理文本)。纯标准库。
 """
-import json, os, re
+import json, os
 from concurrent.futures import ThreadPoolExecutor
 import llm   # 统一大模型入口(订阅 claude-cli / API 二选一,见 ../llm.config.json)
 

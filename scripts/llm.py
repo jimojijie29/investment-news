@@ -50,7 +50,8 @@ def _call_cli(system, user, timeout):
     try:
         p = subprocess.run([binp, "-p", "--output-format", "text",
                             "--system-prompt-file", sysf, "--disallowedTools", *_DISALLOW],
-                           input=user, capture_output=True, text=True, timeout=timeout)
+                           input=user, capture_output=True, text=True, encoding="utf-8",
+                           timeout=timeout)
         return p.stdout or ""
     finally:
         try: os.unlink(sysf)
